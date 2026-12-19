@@ -635,6 +635,46 @@
     {
       "source": "/faq",
       "destination": "/index.html"
+    },
+    {
+      "source": "/pakistan-income-tax",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/image-to-pdf",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/image-compress-to-size",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/compress-image-to-20kb",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/compress-image-to-50kb",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/compress-image-to-100kb",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/roman-urdu-to-urdu",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/json-diff",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/password-strength-checker",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/gold-rate-calculator",
+      "destination": "/index.html"
     }
   ]
 }
