@@ -611,6 +611,26 @@
     {
       "source": "/terms",
       "destination": "/index.html"
+    },
+    {
+      "source": "/aed-to-pkr",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sar-to-pkr",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/gbp-to-pkr",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/eur-to-pkr",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/usd-to-inr",
+      "destination": "/index.html"
     }
   ]
 }
