@@ -1,36 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/ai-video-clipper.html",
-      "destination": "/ai-video-clipper",
-      "statusCode": 301
-    },
-    {
-      "source": "/youtube-transcript.html",
-      "destination": "/youtube-transcript",
-      "statusCode": 301
-    },
-    {
-      "source": "/usd-to-pkr.html",
-      "destination": "/usd-to-pkr",
-      "statusCode": 301
-    },
-    {
-      "source": "/pubg-sensitivity.html",
-      "destination": "/pubg-sensitivity",
-      "statusCode": 301
-    },
-    {
-      "source": "/free-fire-sensitivity.html",
-      "destination": "/free-fire-sensitivity",
-      "statusCode": 301
-    },
-    {
-      "source": "/currency-converter.html",
-      "destination": "/currency-converter",
-      "statusCode": 301
-    }
-  ],
   "rewrites": [
     {
       "source": "/video-clipper",
@@ -743,46 +711,6 @@
     {
       "source": "/faq",
       "destination": "/prerendered/faq.html"
-    },
-    {
-      "source": "/ai-video-clipper",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/dollar-to-pkr",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/youtube-transcript-extractor",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/compress-image-to-20kb",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/compress-image-to-50kb",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/compress-image-to-100kb",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/gold-rate-calculator",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/guides",
-      "destination": "/guides.html"
-    },
-    {
-      "source": "/guides/pubg-sensitivity-settings",
-      "destination": "/pubg-sensitivity-guide.html"
-    },
-    {
-      "source": "/guides/usd-to-pkr-rate",
-      "destination": "/usd-to-pkr-guide.html"
     }
   ]
 }
