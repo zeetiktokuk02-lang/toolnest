@@ -1,0 +1,788 @@
+{
+  "redirects": [
+    {
+      "source": "/ai-video-clipper.html",
+      "destination": "/ai-video-clipper",
+      "statusCode": 301
+    },
+    {
+      "source": "/youtube-transcript.html",
+      "destination": "/youtube-transcript",
+      "statusCode": 301
+    },
+    {
+      "source": "/usd-to-pkr.html",
+      "destination": "/usd-to-pkr",
+      "statusCode": 301
+    },
+    {
+      "source": "/pubg-sensitivity.html",
+      "destination": "/pubg-sensitivity",
+      "statusCode": 301
+    },
+    {
+      "source": "/free-fire-sensitivity.html",
+      "destination": "/free-fire-sensitivity",
+      "statusCode": 301
+    },
+    {
+      "source": "/currency-converter.html",
+      "destination": "/currency-converter",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/video-clipper",
+      "destination": "/prerendered/video-clipper.html"
+    },
+    {
+      "source": "/youtube-transcript",
+      "destination": "/prerendered/youtube-transcript.html"
+    },
+    {
+      "source": "/usd-to-pkr",
+      "destination": "/prerendered/usd-to-pkr.html"
+    },
+    {
+      "source": "/pkr-to-usd",
+      "destination": "/prerendered/pkr-to-usd.html"
+    },
+    {
+      "source": "/currency-converter",
+      "destination": "/prerendered/currency-converter.html"
+    },
+    {
+      "source": "/aed-to-pkr",
+      "destination": "/prerendered/aed-to-pkr.html"
+    },
+    {
+      "source": "/sar-to-pkr",
+      "destination": "/prerendered/sar-to-pkr.html"
+    },
+    {
+      "source": "/gbp-to-pkr",
+      "destination": "/prerendered/gbp-to-pkr.html"
+    },
+    {
+      "source": "/eur-to-pkr",
+      "destination": "/prerendered/eur-to-pkr.html"
+    },
+    {
+      "source": "/usd-to-inr",
+      "destination": "/prerendered/usd-to-inr.html"
+    },
+    {
+      "source": "/percentage",
+      "destination": "/prerendered/percentage.html"
+    },
+    {
+      "source": "/percent-change",
+      "destination": "/prerendered/percent-change.html"
+    },
+    {
+      "source": "/discount",
+      "destination": "/prerendered/discount.html"
+    },
+    {
+      "source": "/tax-gst",
+      "destination": "/prerendered/tax-gst.html"
+    },
+    {
+      "source": "/zakat",
+      "destination": "/prerendered/zakat.html"
+    },
+    {
+      "source": "/loan-emi",
+      "destination": "/prerendered/loan-emi.html"
+    },
+    {
+      "source": "/simple-interest",
+      "destination": "/prerendered/simple-interest.html"
+    },
+    {
+      "source": "/compound-interest",
+      "destination": "/prerendered/compound-interest.html"
+    },
+    {
+      "source": "/profit-margin",
+      "destination": "/prerendered/profit-margin.html"
+    },
+    {
+      "source": "/salary",
+      "destination": "/prerendered/salary.html"
+    },
+    {
+      "source": "/tip",
+      "destination": "/prerendered/tip.html"
+    },
+    {
+      "source": "/bill-split",
+      "destination": "/prerendered/bill-split.html"
+    },
+    {
+      "source": "/savings-goal",
+      "destination": "/prerendered/savings-goal.html"
+    },
+    {
+      "source": "/lakh-crore",
+      "destination": "/prerendered/lakh-crore.html"
+    },
+    {
+      "source": "/number-to-words",
+      "destination": "/prerendered/number-to-words.html"
+    },
+    {
+      "source": "/gold",
+      "destination": "/prerendered/gold.html"
+    },
+    {
+      "source": "/petrol",
+      "destination": "/prerendered/petrol.html"
+    },
+    {
+      "source": "/electricity",
+      "destination": "/prerendered/electricity.html"
+    },
+    {
+      "source": "/unit-price",
+      "destination": "/prerendered/unit-price.html"
+    },
+    {
+      "source": "/calculator",
+      "destination": "/prerendered/calculator.html"
+    },
+    {
+      "source": "/average",
+      "destination": "/prerendered/average.html"
+    },
+    {
+      "source": "/stats",
+      "destination": "/prerendered/stats.html"
+    },
+    {
+      "source": "/ratio",
+      "destination": "/prerendered/ratio.html"
+    },
+    {
+      "source": "/fraction",
+      "destination": "/prerendered/fraction.html"
+    },
+    {
+      "source": "/gcd-lcm",
+      "destination": "/prerendered/gcd-lcm.html"
+    },
+    {
+      "source": "/prime",
+      "destination": "/prerendered/prime.html"
+    },
+    {
+      "source": "/factorial",
+      "destination": "/prerendered/factorial.html"
+    },
+    {
+      "source": "/quadratic",
+      "destination": "/prerendered/quadratic.html"
+    },
+    {
+      "source": "/pythagoras",
+      "destination": "/prerendered/pythagoras.html"
+    },
+    {
+      "source": "/circle",
+      "destination": "/prerendered/circle.html"
+    },
+    {
+      "source": "/rectangle",
+      "destination": "/prerendered/rectangle.html"
+    },
+    {
+      "source": "/volume",
+      "destination": "/prerendered/volume.html"
+    },
+    {
+      "source": "/random-number",
+      "destination": "/prerendered/random-number.html"
+    },
+    {
+      "source": "/dice",
+      "destination": "/prerendered/dice.html"
+    },
+    {
+      "source": "/coin-flip",
+      "destination": "/prerendered/coin-flip.html"
+    },
+    {
+      "source": "/table",
+      "destination": "/prerendered/table.html"
+    },
+    {
+      "source": "/roman",
+      "destination": "/prerendered/roman.html"
+    },
+    {
+      "source": "/base-converter",
+      "destination": "/prerendered/base-converter.html"
+    },
+    {
+      "source": "/marks",
+      "destination": "/prerendered/marks.html"
+    },
+    {
+      "source": "/gpa",
+      "destination": "/prerendered/gpa.html"
+    },
+    {
+      "source": "/attendance",
+      "destination": "/prerendered/attendance.html"
+    },
+    {
+      "source": "/word-counter",
+      "destination": "/prerendered/word-counter.html"
+    },
+    {
+      "source": "/case-converter",
+      "destination": "/prerendered/case-converter.html"
+    },
+    {
+      "source": "/remove-duplicates",
+      "destination": "/prerendered/remove-duplicates.html"
+    },
+    {
+      "source": "/clean-text",
+      "destination": "/prerendered/clean-text.html"
+    },
+    {
+      "source": "/reverse-text",
+      "destination": "/prerendered/reverse-text.html"
+    },
+    {
+      "source": "/slug-generator",
+      "destination": "/prerendered/slug-generator.html"
+    },
+    {
+      "source": "/lorem-ipsum",
+      "destination": "/prerendered/lorem-ipsum.html"
+    },
+    {
+      "source": "/username-generator",
+      "destination": "/prerendered/username-generator.html"
+    },
+    {
+      "source": "/hashtag-generator",
+      "destination": "/prerendered/hashtag-generator.html"
+    },
+    {
+      "source": "/caption-formatter",
+      "destination": "/prerendered/caption-formatter.html"
+    },
+    {
+      "source": "/morse",
+      "destination": "/prerendered/morse.html"
+    },
+    {
+      "source": "/caesar",
+      "destination": "/prerendered/caesar.html"
+    },
+    {
+      "source": "/find-replace",
+      "destination": "/prerendered/find-replace.html"
+    },
+    {
+      "source": "/sort-lines",
+      "destination": "/prerendered/sort-lines.html"
+    },
+    {
+      "source": "/word-frequency",
+      "destination": "/prerendered/word-frequency.html"
+    },
+    {
+      "source": "/text-repeater",
+      "destination": "/prerendered/text-repeater.html"
+    },
+    {
+      "source": "/fancy-text",
+      "destination": "/prerendered/fancy-text.html"
+    },
+    {
+      "source": "/age-calculator",
+      "destination": "/prerendered/age-calculator.html"
+    },
+    {
+      "source": "/date-difference",
+      "destination": "/prerendered/date-difference.html"
+    },
+    {
+      "source": "/add-days",
+      "destination": "/prerendered/add-days.html"
+    },
+    {
+      "source": "/countdown-days",
+      "destination": "/prerendered/countdown-days.html"
+    },
+    {
+      "source": "/time-converter",
+      "destination": "/prerendered/time-converter.html"
+    },
+    {
+      "source": "/leap-year",
+      "destination": "/prerendered/leap-year.html"
+    },
+    {
+      "source": "/day-of-week",
+      "destination": "/prerendered/day-of-week.html"
+    },
+    {
+      "source": "/timestamp",
+      "destination": "/prerendered/timestamp.html"
+    },
+    {
+      "source": "/work-hours",
+      "destination": "/prerendered/work-hours.html"
+    },
+    {
+      "source": "/timezone",
+      "destination": "/prerendered/timezone.html"
+    },
+    {
+      "source": "/length-converter",
+      "destination": "/prerendered/length-converter.html"
+    },
+    {
+      "source": "/weight-converter",
+      "destination": "/prerendered/weight-converter.html"
+    },
+    {
+      "source": "/area-converter",
+      "destination": "/prerendered/area-converter.html"
+    },
+    {
+      "source": "/volume-converter",
+      "destination": "/prerendered/volume-converter.html"
+    },
+    {
+      "source": "/speed-converter",
+      "destination": "/prerendered/speed-converter.html"
+    },
+    {
+      "source": "/data-converter",
+      "destination": "/prerendered/data-converter.html"
+    },
+    {
+      "source": "/fuel-converter",
+      "destination": "/prerendered/fuel-converter.html"
+    },
+    {
+      "source": "/temperature",
+      "destination": "/prerendered/temperature.html"
+    },
+    {
+      "source": "/height-converter",
+      "destination": "/prerendered/height-converter.html"
+    },
+    {
+      "source": "/tola-converter",
+      "destination": "/prerendered/tola-converter.html"
+    },
+    {
+      "source": "/kanal-marla",
+      "destination": "/prerendered/kanal-marla.html"
+    },
+    {
+      "source": "/angle-converter",
+      "destination": "/prerendered/angle-converter.html"
+    },
+    {
+      "source": "/cooking-converter",
+      "destination": "/prerendered/cooking-converter.html"
+    },
+    {
+      "source": "/shoe-size",
+      "destination": "/prerendered/shoe-size.html"
+    },
+    {
+      "source": "/bmi-calculator",
+      "destination": "/prerendered/bmi-calculator.html"
+    },
+    {
+      "source": "/calorie",
+      "destination": "/prerendered/calorie.html"
+    },
+    {
+      "source": "/water-intake",
+      "destination": "/prerendered/water-intake.html"
+    },
+    {
+      "source": "/ideal-weight",
+      "destination": "/prerendered/ideal-weight.html"
+    },
+    {
+      "source": "/heart-rate",
+      "destination": "/prerendered/heart-rate.html"
+    },
+    {
+      "source": "/pregnancy-due",
+      "destination": "/prerendered/pregnancy-due.html"
+    },
+    {
+      "source": "/password-generator",
+      "destination": "/prerendered/password-generator.html"
+    },
+    {
+      "source": "/json-formatter",
+      "destination": "/prerendered/json-formatter.html"
+    },
+    {
+      "source": "/base64",
+      "destination": "/prerendered/base64.html"
+    },
+    {
+      "source": "/url-encode",
+      "destination": "/prerendered/url-encode.html"
+    },
+    {
+      "source": "/html-entities",
+      "destination": "/prerendered/html-entities.html"
+    },
+    {
+      "source": "/hash-generator",
+      "destination": "/prerendered/hash-generator.html"
+    },
+    {
+      "source": "/uuid-generator",
+      "destination": "/prerendered/uuid-generator.html"
+    },
+    {
+      "source": "/jwt-decoder",
+      "destination": "/prerendered/jwt-decoder.html"
+    },
+    {
+      "source": "/regex-tester",
+      "destination": "/prerendered/regex-tester.html"
+    },
+    {
+      "source": "/color-converter",
+      "destination": "/prerendered/color-converter.html"
+    },
+    {
+      "source": "/color-palette",
+      "destination": "/prerendered/color-palette.html"
+    },
+    {
+      "source": "/gradient-generator",
+      "destination": "/prerendered/gradient-generator.html"
+    },
+    {
+      "source": "/box-shadow",
+      "destination": "/prerendered/box-shadow.html"
+    },
+    {
+      "source": "/css-units",
+      "destination": "/prerendered/css-units.html"
+    },
+    {
+      "source": "/aspect-ratio",
+      "destination": "/prerendered/aspect-ratio.html"
+    },
+    {
+      "source": "/subnet",
+      "destination": "/prerendered/subnet.html"
+    },
+    {
+      "source": "/markdown-preview",
+      "destination": "/prerendered/markdown-preview.html"
+    },
+    {
+      "source": "/pubg-sensitivity",
+      "destination": "/prerendered/pubg-sensitivity.html"
+    },
+    {
+      "source": "/free-fire-sensitivity",
+      "destination": "/prerendered/free-fire-sensitivity.html"
+    },
+    {
+      "source": "/cod-mobile-sensitivity",
+      "destination": "/prerendered/cod-mobile-sensitivity.html"
+    },
+    {
+      "source": "/fortnite-sensitivity",
+      "destination": "/prerendered/fortnite-sensitivity.html"
+    },
+    {
+      "source": "/valorant-sensitivity",
+      "destination": "/prerendered/valorant-sensitivity.html"
+    },
+    {
+      "source": "/dpi-calculator",
+      "destination": "/prerendered/dpi-calculator.html"
+    },
+    {
+      "source": "/fps-calculator",
+      "destination": "/prerendered/fps-calculator.html"
+    },
+    {
+      "source": "/sensitivity-converter",
+      "destination": "/prerendered/sensitivity-converter.html"
+    },
+    {
+      "source": "/kd-calculator",
+      "destination": "/prerendered/kd-calculator.html"
+    },
+    {
+      "source": "/download-time",
+      "destination": "/prerendered/download-time.html"
+    },
+    {
+      "source": "/snake-game",
+      "destination": "/prerendered/snake-game.html"
+    },
+    {
+      "source": "/random-picker",
+      "destination": "/prerendered/random-picker.html"
+    },
+    {
+      "source": "/team-splitter",
+      "destination": "/prerendered/team-splitter.html"
+    },
+    {
+      "source": "/love-calculator",
+      "destination": "/prerendered/love-calculator.html"
+    },
+    {
+      "source": "/shopping-total",
+      "destination": "/prerendered/shopping-total.html"
+    },
+    {
+      "source": "/study-planner",
+      "destination": "/prerendered/study-planner.html"
+    },
+    {
+      "source": "/emi-vs-rent",
+      "destination": "/prerendered/emi-vs-rent.html"
+    },
+    {
+      "source": "/tip-split-urdu",
+      "destination": "/prerendered/tip-split-urdu.html"
+    },
+    {
+      "source": "/qr-generator",
+      "destination": "/prerendered/qr-generator.html"
+    },
+    {
+      "source": "/image-compressor",
+      "destination": "/prerendered/image-compressor.html"
+    },
+    {
+      "source": "/image-resizer",
+      "destination": "/prerendered/image-resizer.html"
+    },
+    {
+      "source": "/image-filter",
+      "destination": "/prerendered/image-filter.html"
+    },
+    {
+      "source": "/youtube-thumbnail",
+      "destination": "/prerendered/youtube-thumbnail.html"
+    },
+    {
+      "source": "/video-size",
+      "destination": "/prerendered/video-size.html"
+    },
+    {
+      "source": "/stopwatch",
+      "destination": "/prerendered/stopwatch.html"
+    },
+    {
+      "source": "/timer",
+      "destination": "/prerendered/timer.html"
+    },
+    {
+      "source": "/pomodoro",
+      "destination": "/prerendered/pomodoro.html"
+    },
+    {
+      "source": "/world-clock",
+      "destination": "/prerendered/world-clock.html"
+    },
+    {
+      "source": "/pakistan-income-tax",
+      "destination": "/prerendered/pakistan-income-tax.html"
+    },
+    {
+      "source": "/image-to-pdf",
+      "destination": "/prerendered/image-to-pdf.html"
+    },
+    {
+      "source": "/image-compress-to-size",
+      "destination": "/prerendered/image-compress-to-size.html"
+    },
+    {
+      "source": "/roman-urdu-to-urdu",
+      "destination": "/prerendered/roman-urdu-to-urdu.html"
+    },
+    {
+      "source": "/json-diff",
+      "destination": "/prerendered/json-diff.html"
+    },
+    {
+      "source": "/password-strength-checker",
+      "destination": "/prerendered/password-strength-checker.html"
+    },
+    {
+      "source": "/pdf-merge",
+      "destination": "/prerendered/pdf-merge.html"
+    },
+    {
+      "source": "/pdf-split",
+      "destination": "/prerendered/pdf-split.html"
+    },
+    {
+      "source": "/pdf-compress",
+      "destination": "/prerendered/pdf-compress.html"
+    },
+    {
+      "source": "/passport-photo-maker",
+      "destination": "/prerendered/passport-photo-maker.html"
+    },
+    {
+      "source": "/cv-maker",
+      "destination": "/prerendered/cv-maker.html"
+    },
+    {
+      "source": "/stylish-name-generator",
+      "destination": "/prerendered/stylish-name-generator.html"
+    },
+    {
+      "source": "/typing-speed-test",
+      "destination": "/prerendered/typing-speed-test.html"
+    },
+    {
+      "source": "/image-converter",
+      "destination": "/prerendered/image-converter.html"
+    },
+    {
+      "source": "/whatsapp-link-generator",
+      "destination": "/prerendered/whatsapp-link-generator.html"
+    },
+    {
+      "source": "/wifi-qr-generator",
+      "destination": "/prerendered/wifi-qr-generator.html"
+    },
+    {
+      "source": "/prayer-times",
+      "destination": "/prerendered/prayer-times.html"
+    },
+    {
+      "source": "/hijri-calendar",
+      "destination": "/prerendered/hijri-calendar.html"
+    },
+    {
+      "source": "/ramadan-timetable",
+      "destination": "/prerendered/ramadan-timetable.html"
+    },
+    {
+      "source": "/category/money",
+      "destination": "/prerendered/category-money.html"
+    },
+    {
+      "source": "/category/calculators",
+      "destination": "/prerendered/category-calculators.html"
+    },
+    {
+      "source": "/category/text",
+      "destination": "/prerendered/category-text.html"
+    },
+    {
+      "source": "/category/date-time",
+      "destination": "/prerendered/category-date-time.html"
+    },
+    {
+      "source": "/category/converters",
+      "destination": "/prerendered/category-converters.html"
+    },
+    {
+      "source": "/category/health",
+      "destination": "/prerendered/category-health.html"
+    },
+    {
+      "source": "/category/developer",
+      "destination": "/prerendered/category-developer.html"
+    },
+    {
+      "source": "/category/photo-video",
+      "destination": "/prerendered/category-photo-video.html"
+    },
+    {
+      "source": "/category/gaming",
+      "destination": "/prerendered/category-gaming.html"
+    },
+    {
+      "source": "/category/daily",
+      "destination": "/prerendered/category-daily.html"
+    },
+    {
+      "source": "/category/fun",
+      "destination": "/prerendered/category-fun.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/prerendered/about.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/prerendered/privacy.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/prerendered/contact.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/prerendered/terms.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/prerendered/faq.html"
+    },
+    {
+      "source": "/ai-video-clipper",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dollar-to-pkr",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/youtube-transcript-extractor",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/compress-image-to-20kb",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/compress-image-to-50kb",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/compress-image-to-100kb",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/gold-rate-calculator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides",
+      "destination": "/guides.html"
+    },
+    {
+      "source": "/guides/pubg-sensitivity-settings",
+      "destination": "/pubg-sensitivity-guide.html"
+    },
+    {
+      "source": "/guides/usd-to-pkr-rate",
+      "destination": "/usd-to-pkr-guide.html"
+    }
+  ]
+}
