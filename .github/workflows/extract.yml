@@ -7,6 +7,7 @@ on:
       - 'gettool-publish.zip'
 permissions:
   contents: write
+  workflows: write
 jobs:
   extract:
     runs-on: ubuntu-latest
