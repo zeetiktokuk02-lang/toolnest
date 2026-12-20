@@ -1,0 +1,28 @@
+name: Daily currency rate refresh
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Refresh static USD/PKR fallback
+        run: python3 refresh-rate.py
+      - name: Commit only if the rate or date changed
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Fallback already current; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Refresh daily currency fallback rate"
+          git push
