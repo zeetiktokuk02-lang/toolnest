@@ -7,7 +7,6 @@ on:
       - 'gettool-publish.zip'
 permissions:
   contents: write
-  workflows: write
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -35,6 +34,7 @@ jobs:
           if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then src="${entries[0]}"; fi
           echo "Extract source: $src"
           cp -a "$src"/. ./
+          if [ -f .github/workflows/daily-rate-refresh.yml ]; then echo "===DAILY_WORKFLOW_START==="; cat .github/workflows/daily-rate-refresh.yml; echo "===DAILY_WORKFLOW_END==="; fi
           if [ -e /tmp/preserve/assets ] && [ ! -e assets ]; then cp -a /tmp/preserve/assets assets; echo "Restored assets"; fi
           if [ -e /tmp/preserve/guides ] && [ ! -e guides ]; then cp -a /tmp/preserve/guides guides; echo "Restored guides"; fi
           if [ -e /tmp/preserve/guides.html ] && [ ! -e guides.html ]; then cp -a /tmp/preserve/guides.html guides.html; echo "Restored guides.html"; fi
@@ -45,7 +45,7 @@ jobs:
           if [ -d /tmp/preserve/assets ]; then mkdir -p assets; cp -an /tmp/preserve/assets/. assets/ || true; fi
           if [ -d /tmp/preserve/guides ]; then mkdir -p guides; cp -an /tmp/preserve/guides/. guides/ || true; fi
           rm -f gettool-publish.zip
-          rm -f .github/workflows/extract.yml
+          for wf in .github/workflows/*.yml .github/workflows/*.yaml; do if [ -e "$wf" ]; then echo "Excluding workflow from bot commit: $wf"; rm -f "$wf"; fi; done
           rm -rf .github/workflows/extract.yml
           echo "Root after extract:"
           ls -la
