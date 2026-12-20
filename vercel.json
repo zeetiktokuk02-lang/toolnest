@@ -675,6 +675,18 @@
     {
       "source": "/gold-rate-calculator",
       "destination": "/index.html"
+    },
+    {
+      "source": "/guides",
+      "destination": "/guides.html"
+    },
+    {
+      "source": "/guides/pubg-sensitivity-settings",
+      "destination": "/pubg-sensitivity-guide.html"
+    },
+    {
+      "source": "/guides/usd-to-pkr-rate",
+      "destination": "/usd-to-pkr-guide.html"
     }
   ]
 }
