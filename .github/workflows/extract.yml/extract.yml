@@ -1,0 +1,56 @@
+name: Extract publish zip
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/extract.yml'
+      - 'gettool-publish.zip'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip preserving assets guides 404 sw manifest
+        run: |
+          set -e
+          mkdir -p /tmp/preserve /tmp/extract
+          if [ -e assets ]; then cp -a assets /tmp/preserve/assets; fi
+          if [ -e guides ]; then cp -a guides /tmp/preserve/guides; fi
+          if [ -e guides.html ]; then cp -a guides.html /tmp/preserve/guides.html; fi
+          for f in *guide*.html; do if [ -e "$f" ]; then cp -a "$f" /tmp/preserve/; fi; done
+          if [ -e 404.html ]; then cp -a 404.html /tmp/preserve/404.html; fi
+          if [ -e sw.js ]; then cp -a sw.js /tmp/preserve/sw.js; fi
+          for f in manifest.json manifest.webmanifest manifest.*; do if [ -e "$f" ]; then cp -a "$f" /tmp/preserve/; fi; done
+          echo "Preserved:"
+          ls -R /tmp/preserve || true
+          unzip -o gettool-publish.zip -d /tmp/extract
+          echo "Zip contents:"
+          find /tmp/extract -maxdepth 3 | sort | head -n 300
+          shopt -s dotglob nullglob
+          entries=(/tmp/extract/*)
+          src=/tmp/extract
+          if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then src="${entries[0]}"; fi
+          echo "Extract source: $src"
+          cp -a "$src"/. ./
+          if [ -e /tmp/preserve/assets ] && [ ! -e assets ]; then cp -a /tmp/preserve/assets assets; echo "Restored assets"; fi
+          if [ -e /tmp/preserve/guides ] && [ ! -e guides ]; then cp -a /tmp/preserve/guides guides; echo "Restored guides"; fi
+          if [ -e /tmp/preserve/guides.html ] && [ ! -e guides.html ]; then cp -a /tmp/preserve/guides.html guides.html; echo "Restored guides.html"; fi
+          if [ -e /tmp/preserve/404.html ] && [ ! -e 404.html ]; then cp -a /tmp/preserve/404.html 404.html; echo "Restored 404.html"; fi
+          if [ -e /tmp/preserve/sw.js ] && [ ! -e sw.js ]; then cp -a /tmp/preserve/sw.js sw.js; echo "Restored sw.js"; fi
+          for f in /tmp/preserve/*guide*.html; do if [ -e "$f" ]; then base=$(basename "$f"); if [ ! -e "$base" ]; then cp -a "$f" "$base"; echo "Restored $base"; fi; fi; done
+          for f in /tmp/preserve/manifest.*; do if [ -e "$f" ]; then base=$(basename "$f"); if [ ! -e "$base" ]; then cp -a "$f" "$base"; echo "Restored $base"; fi; fi; done
+          if [ -d /tmp/preserve/assets ]; then mkdir -p assets; cp -an /tmp/preserve/assets/. assets/ || true; fi
+          if [ -d /tmp/preserve/guides ]; then mkdir -p guides; cp -an /tmp/preserve/guides/. guides/ || true; fi
+          rm -f gettool-publish.zip
+          rm -f .github/workflows/extract.yml
+          echo "Root after extract:"
+          ls -la
+          git status --short
+      - name: Commit extracted contents
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Extract gettool-publish.zip to repo root, preserve assets/guides/404/sw/manifest, remove zip and workflow"; git push; fi
