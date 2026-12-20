@@ -1,0 +1,34 @@
+name: Publish prerendered
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and publish
+        run: |
+          mkdir -p _extract
+          python3 -m zipfile -e prerendered.zip _extract
+          echo "--- zip contents ---"
+          find _extract | sort | head -n 250
+          if [ -d _extract/prerendered ]; then
+            mv _extract/prerendered ./prerendered
+          else
+            mkdir -p prerendered
+            cp -r _extract/. ./prerendered/
+          fi
+          rm -rf _extract
+          echo "--- prerendered contents ---"
+          find prerendered | sort | head -n 250
+          echo "--- file count ---"
+          find prerendered -type f | wc -l
+          if [ -f index-trimmed.html ]; then mv index-trimmed.html index.html; fi
+          if [ -f vercel-merged.json ]; then mv vercel-merged.json vercel.json; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish prerendered pages, new index and vercel config"
+          git push
