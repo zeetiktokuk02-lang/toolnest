@@ -474,11 +474,17 @@ try:
         fx = json.loads(r.read())
     pkr = fx["rates"]["PKR"]; updated = fx.get("time_last_update_utc", "")[:16]  # Sun, 20 Dec 2026
     d = date.today().strftime("%d %B %Y").lstrip("0")
-    trim = trim.replace("100 USD = 27,651 PKR · reference rate, 18 December 2026",
-                        f"100 USD = {round(100*pkr):,} PKR · reference rate, {d}")
-    trim = trim.replace("Reference rate from 18 December 2026 (1 USD = Rs 276.51)",
-                        f"Reference rate from {d} (1 USD = Rs {pkr:.2f})")
-    trim = trim.replace('const FX_SNAPSHOT="18 December 2026";', f'const FX_SNAPSHOT="{d}";')
+    # Regex (not hard-coded old date/rate) so daily refresh keeps working
+    # after the first run, and every fallback spot stays in sync.
+    trim = re.sub(r"100 USD = [\d,]+ PKR · reference rate, \d{1,2} \w+ \d{4}",
+                  f"100 USD = {round(100*pkr):,} PKR · reference rate, {d}", trim)
+    trim = re.sub(r"Reference rate from \d{1,2} \w+ \d{4} \(1 USD = Rs [\d.]+\)",
+                  f"Reference rate from {d} (1 USD = Rs {pkr:.2f})", trim)
+    trim = re.sub(r'const FX_SNAPSHOT="[^"]*";', f'const FX_SNAPSHOT="{d}";', trim)
+    trim = re.sub(r'(id="convRate"[^>]*value=")[\d.]+(")',
+                  rf"\g<1>{pkr:.2f}\g<2>", trim)
+    trim = re.sub(r'(\["PKR","Pakistani Rupee","Rs",)[\d.]+(\])',
+                  rf"\g<1>{pkr:.2f}\g<2>", trim)
     rate_note = f"1 USD = {pkr} PKR, API updated {updated}"
 except Exception as e:
     rate_note = f"fetch failed: {e}"
