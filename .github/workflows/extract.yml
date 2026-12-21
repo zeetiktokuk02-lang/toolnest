@@ -1,0 +1,47 @@
+name: Extract zip
+on:
+  push:
+    paths:
+      - 'gettool-publish.zip'
+      - '.github/workflows/extract.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip to repo root
+        run: |
+          set -e
+          mkdir -p /tmp/preserve
+          if [ -d assets ]; then cp -a assets /tmp/preserve/assets; fi
+          if [ -d guides ]; then cp -a guides /tmp/preserve/guides; fi
+          for f in guides.html 404.html sw.js manifest.webmanifest; do if [ -e "$f" ]; then cp -a "$f" /tmp/preserve/; fi; done
+          for f in *guide*.html; do if [ -e "$f" ]; then cp -a "$f" /tmp/preserve/; fi; done
+          if [ -e .github/workflows/daily-rate-refresh.yml ]; then cp -a .github/workflows/daily-rate-refresh.yml /tmp/preserve/; fi
+          rm -rf /tmp/extracted
+          mkdir -p /tmp/extracted
+          unzip -o gettool-publish.zip -d /tmp/extracted
+          echo "--- extracted files ---"
+          find /tmp/extracted -type f | sort
+          SRC=/tmp/extracted
+          if [ -d "$SRC/gettool-publish" ]; then SRC="$SRC/gettool-publish"; fi
+          if [ ! -e "$SRC/index.html" ]; then for d in "$SRC"/*/; do if [ -e "${d}index.html" ]; then SRC="${d%/}"; break; fi; done; fi
+          cp -a "$SRC"/. .
+          if [ -d /tmp/preserve/assets ]; then mkdir -p assets; cp -an /tmp/preserve/assets/. assets/; fi
+          if [ -d /tmp/preserve/guides ]; then mkdir -p guides; cp -an /tmp/preserve/guides/. guides/; fi
+          for f in guides.html 404.html sw.js manifest.webmanifest; do if [ -e "/tmp/preserve/$f" ] && [ ! -e "$f" ]; then cp -a "/tmp/preserve/$f" .; fi; done
+          for f in /tmp/preserve/*guide*.html; do [ -e "$f" ] || continue; b=$(basename "$f"); if [ ! -e "$b" ]; then cp -a "$f" .; fi; done
+          mkdir -p .github/workflows
+          if [ -e /tmp/preserve/daily-rate-refresh.yml ]; then cp -a /tmp/preserve/daily-rate-refresh.yml .github/workflows/; fi
+          for wf in .github/workflows/*.yml .github/workflows/*.yaml; do [ -e "$wf" ] || continue; if [ "$(basename "$wf")" != "daily-rate-refresh.yml" ] && [ "$(basename "$wf")" != "extract.yml" ]; then rm -f "$wf"; fi; done
+          rm -f gettool-publish.zip .github/workflows/extract.yml
+          rm -rf /tmp/extracted
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Extract gettool-publish.zip to repo root, preserve assets/guides/404/sw/manifest, remove zip and workflow"
+          git push
