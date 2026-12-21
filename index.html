@@ -828,7 +828,7 @@
       </div>
       <div class="conv-result">
         <div class="big" id="convBig">Rs 27,651</div>
-        <div class="small" id="convSmall">100 USD = 27,668 PKR · reference rate, 20 December 2026</div>
+        <div class="small" id="convSmall">100 USD = 27,670 PKR · reference rate, 21 December 2026</div>
       </div>
       <div class="quick" id="convQuick"></div>
       <div class="rate-line">
@@ -837,7 +837,7 @@
         <span id="rateSuffix">PKR</span>
         <button class="rate-reset" id="rateReset" type="button" data-i18n="rateReset">Reset rate</button>
       </div>
-      <p class="note" id="rateNote" style="margin-top:2px">Reference rate from 20 December 2026 (1 USD = Rs 276.68) — with JavaScript on, today's rate loads from ExchangeRate-API, is cached for 6 hours, and shows its last-updated time here. Bank and open-market PKR rates can differ — type your own rate if yours is different.</p>
+      <p class="note" id="rateNote" style="margin-top:2px">Reference rate from 21 December 2026 (1 USD = Rs 276.70) — with JavaScript on, today's rate loads from ExchangeRate-API, is cached for 6 hours, and shows its last-updated time here. Bank and open-market PKR rates can differ — type your own rate if yours is different.</p>
       <div class="pair-row" id="pairRow" aria-label="Popular currency pairs"></div>
       <div class="conv-table" id="convTable"></div>
     </div>
@@ -1506,7 +1506,7 @@ const POPULAR_PAIRS=[["USD","INR"],["USD","PKR"],["AED","PKR"],["SAR","INR"],["G
    offline. Every converter shows the last-updated time and the source, and
    the rate field always stays editable — bank and open-market PKR rates
    differ from the reference rate. */
-const FX_SNAPSHOT="20 December 2026";
+const FX_SNAPSHOT="21 December 2026";
 const FX_CACHE_KEY="toolnest-fx-v1",FX_TTL=6*60*60*1000;
 let FX={state:"snapshot",updated:null,source:null};
 function fxRate(from,to){return CUR[to].perUSD/CUR[from].perUSD;}
