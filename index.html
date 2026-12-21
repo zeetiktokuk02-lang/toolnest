@@ -326,6 +326,19 @@ try{var gtT=localStorage.getItem("gettool-theme");if(gtT!=="dark"&&gtT!=="light"
   html[data-theme="dark"] .tn-chips button[aria-pressed="true"]{color:#06231a}
   html[data-theme="dark"] .msg-actions button{color:var(--brand)}
   .theme-toggle{font-size:1.05rem;line-height:1}
+
+  /* File tool finder */
+  .file-finder{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+  .file-finder h2{margin:0 0 6px;font-size:1.25rem}
+  .file-finder p{margin:0 0 16px;color:var(--muted)}
+  .file-drop{border:2px dashed var(--brand);background:var(--surface2);border-radius:16px;padding:30px 18px;text-align:center;cursor:pointer;color:var(--ink);font-weight:700}
+  .file-drop small{display:block;margin-top:6px;color:var(--muted);font-weight:500}
+  .file-drop.over,.file-drop:hover{background:var(--brand-soft)}
+  .file-drop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .file-results{margin-top:16px}
+  .file-results h3{margin:0 0 10px;font-size:1rem;overflow-wrap:anywhere}
+  .file-results .grid{margin-top:0}
+  .file-results a.card{text-decoration:none}
   /* Smart search suggestions */
   .search-wrap{position:relative;max-width:520px}
   .search-wrap .searchbox{max-width:none}
@@ -939,6 +952,17 @@ try{var gtT=localStorage.getItem("gettool-theme");if(gtT!=="dark"&&gtT!=="light"
       </div>
     </section>
   </noscript>
+
+  <section class="file-finder" aria-label="Find tools for your file">
+    <h2>Drop a file, get the right tools</h2>
+    <p>Photo, PDF, video, CSV, JSON, audio or text — GetTool detects the file type and suggests matching tools automatically.</p>
+    <div class="file-drop" id="fileDrop" role="button" tabindex="0" aria-label="Choose a file to find matching tools">
+      Drop your file here or tap to choose
+      <small>Your file is never uploaded — only its type is checked in your browser.</small>
+    </div>
+    <input type="file" id="fileSuggestInput" hidden>
+    <div class="file-results" id="fileSuggestOut" aria-live="polite"></div>
+  </section>
   <section id="favourites" aria-label="Your favourite tools" hidden>
     <div class="sec-head"><h2 data-i18n="favTitle">Your favourite tools</h2><p data-i18n="favSub">Saved on this device — no account needed.</p></div>
     <div class="grid" id="favGrid" style="margin-top:14px"></div>
@@ -7342,6 +7366,38 @@ applyLanguage("en");
 routeFromLocation(true);
 fxInit();
 
+</script>
+
+<script>
+/* File tool finder: type-only detection, no upload */
+(function(){
+  var MAP=[
+    [/^image\//,/\.(png|jpe?g|webp|gif|bmp|avif|heic|heif)$/i,"Photo detected",[["Compress this photo","Make the image file smaller.","/image-compressor"],["Resize this photo","Change width and height.","/image-resizer"],["Convert photo to PDF","Turn the image into a PDF.","/image-to-pdf"],["Convert image format","JPG, PNG or WebP.","/image-converter"],["Make a passport photo","Passport-size photo with print sheet.","/passport-photo-maker"]]],
+    [/pdf/,/\.pdf$/i,"PDF detected",[["Merge PDF files","Join PDFs into one file.","/pdf-merge"],["Compress this PDF","Make the PDF smaller.","/pdf-compress"],["Split this PDF","Extract pages into a new PDF.","/pdf-split"]]],
+    [/^video\//,/\.(mp4|mov|webm|mkv|avi)$/i,"Video detected",[["Cut the best moments","Find high-action clips automatically.","/video-clipper"],["Estimate video size","Check size before sharing.","/video-size"]]],
+    [/csv/,/\.csv$/i,"CSV file detected",[["Convert CSV to JSON","Turn rows into JSON data.","/csv-to-json"]]],
+    [/json/,/\.json$/i,"JSON file detected",[["Format and check JSON","Clean, validate and pretty-print.","/json-formatter"],["Convert JSON to CSV","Turn JSON into a spreadsheet file.","/json-to-csv"]]],
+    [/^audio\//,/\.(mp3|wav|m4a|ogg|flac)$/i,"Audio detected",[["Estimate audio file size","Check size by length and bitrate.","/audio-file-size"]]],
+    [/^text\//,/\.(txt|md|log)$/i,"Text file detected",[["Count words","Words, characters and reading time.","/word-counter"],["Compare text","See differences between two texts.","/text-diff"]]]
+  ];
+  function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function show(file){
+    var out=document.getElementById("fileSuggestOut");if(!out||!file)return;
+    var type=(file.type||"").toLowerCase(),name=file.name||"file";
+    var m=null;for(var i=0;i<MAP.length;i++){if(MAP[i][0].test(type)||MAP[i][1].test(name)){m=MAP[i];break;}}
+    if(!m){out.innerHTML="<h3>"+esc(name)+"</h3><p>No matching tool for this file type yet — try searching above.</p>";return;}
+    out.innerHTML="<h3>"+m[2]+": "+esc(name)+"</h3><div class=\"grid\">"+m[3].map(function(t){
+      return "<a class=\"card\" href=\""+t[2]+"\"><h3>"+t[0]+"</h3><p>"+t[1]+"</p></a>";}).join("")+"</div>";
+  }
+  var d=document.getElementById("fileDrop"),f=document.getElementById("fileSuggestInput");
+  if(!d||!f)return;
+  d.addEventListener("click",function(){f.click();});
+  d.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f.click();}});
+  f.addEventListener("change",function(){if(f.files[0])show(f.files[0]);});
+  ["dragover","dragleave","drop"].forEach(function(ev){d.addEventListener(ev,function(e){
+    e.preventDefault();d.classList.toggle("over",ev==="dragover");
+    if(ev==="drop"&&e.dataTransfer.files[0])show(e.dataTransfer.files[0]);});});
+})();
 </script>
 </body>
 </html>
