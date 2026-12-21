@@ -649,6 +649,110 @@
       "destination": "/prerendered/ramadan-timetable.html"
     },
     {
+      "source": "/cron-parser",
+      "destination": "/prerendered/cron-parser.html"
+    },
+    {
+      "source": "/sql-formatter",
+      "destination": "/prerendered/sql-formatter.html"
+    },
+    {
+      "source": "/xml-formatter",
+      "destination": "/prerendered/xml-formatter.html"
+    },
+    {
+      "source": "/csv-to-json",
+      "destination": "/prerendered/csv-to-json.html"
+    },
+    {
+      "source": "/json-to-csv",
+      "destination": "/prerendered/json-to-csv.html"
+    },
+    {
+      "source": "/text-diff",
+      "destination": "/prerendered/text-diff.html"
+    },
+    {
+      "source": "/reading-time",
+      "destination": "/prerendered/reading-time.html"
+    },
+    {
+      "source": "/keyword-density",
+      "destination": "/prerendered/keyword-density.html"
+    },
+    {
+      "source": "/binary-text",
+      "destination": "/prerendered/binary-text.html"
+    },
+    {
+      "source": "/color-contrast",
+      "destination": "/prerendered/color-contrast.html"
+    },
+    {
+      "source": "/css-clamp",
+      "destination": "/prerendered/css-clamp.html"
+    },
+    {
+      "source": "/border-radius",
+      "destination": "/prerendered/border-radius.html"
+    },
+    {
+      "source": "/invoice-generator",
+      "destination": "/prerendered/invoice-generator.html"
+    },
+    {
+      "source": "/break-even",
+      "destination": "/prerendered/break-even.html"
+    },
+    {
+      "source": "/roi-calculator",
+      "destination": "/prerendered/roi-calculator.html"
+    },
+    {
+      "source": "/mortgage-calculator",
+      "destination": "/prerendered/mortgage-calculator.html"
+    },
+    {
+      "source": "/inflation-calculator",
+      "destination": "/prerendered/inflation-calculator.html"
+    },
+    {
+      "source": "/cover-letter",
+      "destination": "/prerendered/cover-letter.html"
+    },
+    {
+      "source": "/youtube-title",
+      "destination": "/prerendered/youtube-title.html"
+    },
+    {
+      "source": "/instagram-caption",
+      "destination": "/prerendered/instagram-caption.html"
+    },
+    {
+      "source": "/ppi-calculator",
+      "destination": "/prerendered/ppi-calculator.html"
+    },
+    {
+      "source": "/audio-file-size",
+      "destination": "/prerendered/audio-file-size.html"
+    },
+    {
+      "source": "/protein-calculator",
+      "destination": "/prerendered/protein-calculator.html"
+    },
+    {
+      "source": "/sleep-calculator",
+      "destination": "/prerendered/sleep-calculator.html"
+    },
+    {
+      "source": "/meeting-cost",
+      "destination": "/prerendered/meeting-cost.html"
+    },
+    {
+      "source": "/retirement-calculator",
+      "destination": "/prerendered/retirement-calculator.html"
+    },
+    {
       "source": "/category/money",
       "destination": "/prerendered/category-money.html"
     },

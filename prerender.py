@@ -50,7 +50,7 @@ def js_str(s):
     return json.loads('"' + s.replace('"', '\\"') + '"') if False else bytes(s, "utf-8").decode("unicode_escape") if "\\u" in s else s
 
 tools = []  # id, name, desc, cat, slug — from the prerendered static grid,
-# which lists every registered tool exactly once (162) with its clean URL.
+# which lists every registered tool exactly once with its clean URL.
 grid = src[src.find('id="grid"'):src.find('id="empty"')]
 CAT_REV = {"Money": "Paisay", "Health": "Sehat", "Daily": "Rozana"}
 for slug, tid, name, desc, cat in re.findall(
@@ -174,7 +174,8 @@ def page_html(title, desc, path, body, graph):
 <meta name="twitter:description" content="{esc(desc)}" />
 <meta name="twitter:image" content="{SITE}/assets/og-image.jpg" />
 <script type="application/ld+json">{ld}</script>
-<style>body{{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#12211b}}a{{color:#047857}}</style>
+<script>try{{var t=localStorage.getItem("gettool-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
+<style>body{{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#12211b;background:#edf3ef}}a{{color:#047857}}html[data-theme="dark"] body{{color:#e9f4ec;background:#0a130e}}html[data-theme="dark"] a{{color:#2fbf8f}}</style>
 </head>
 <body>
 {body}
