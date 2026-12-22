@@ -31,14 +31,26 @@ html, n2 = re.subn(
     html,
     count=1,
 )
+html, n4 = re.subn(
+    r'(<input id="convRate"[^>]*value=")[\d.]+(")',
+    rf"\g<1>{pkr:.2f}\g<2>",
+    html,
+    count=1,
+)
+html, n5 = re.subn(
+    r'(\["PKR","Pakistani Rupee","Rs",)[\d.]+(\])',
+    rf"\g<1>{pkr:.2f}\g<2>",
+    html,
+    count=1,
+)
 html, n3 = re.subn(
     r'const FX_SNAPSHOT="[^"]+";',
     f'const FX_SNAPSHOT="{today}";',
     html,
     count=1,
 )
-if not (n1 and n2 and n3):
-    raise SystemExit(f"fallback markers not found: {n1}, {n2}, {n3}")
+if not (n1 and n2 and n3 and n4 and n5):
+    raise SystemExit(f"fallback markers not found: {n1}, {n2}, {n3}, {n4}, {n5}")
 
 path.write_text(html, encoding="utf-8")
 print(f"Static fallback refreshed: 1 USD = {pkr:.2f} PKR on {today}")

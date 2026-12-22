@@ -887,6 +887,10 @@
     {
       "source": "/guides/usd-to-pkr-rate",
       "destination": "/usd-to-pkr-guide.html"
+    },
+    {
+      "source": "/guides/pakistan-salary-tax-2026-27",
+      "destination": "/pakistan-salary-tax-guide.html"
     }
   ]
 }
