@@ -891,6 +891,10 @@
     {
       "source": "/guides/pakistan-salary-tax-2026-27",
       "destination": "/pakistan-salary-tax-guide.html"
+    },
+    {
+      "source": "/guides/how-to-calculate-zakat",
+      "destination": "/zakat-guide.html"
     }
   ]
 }
