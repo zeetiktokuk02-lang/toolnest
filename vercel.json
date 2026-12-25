@@ -899,6 +899,10 @@
     {
       "source": "/guides/loan-emi-calculator-pakistan",
       "destination": "/loan-emi-guide.html"
+    },
+    {
+      "source": "/guides/how-to-calculate-bmi",
+      "destination": "/bmi-guide.html"
     }
   ]
 }
