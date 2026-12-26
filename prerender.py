@@ -137,7 +137,7 @@ def esc(s): return html.escape(s, quote=True)
 HEAD_EXTRA = """<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%23053f31'/%3E%3Cpath d='M11 12h21v6.5h-7.4V36h-6.2V18.5H11z' fill='%23ffffff'/%3E%3Ccircle cx='36' cy='34' r='5' fill='%23fbbf24'/%3E%3C/svg%3E" />
 <meta name="google-site-verification" content="NTSdlLGnO_jpQOJ2hQh37bWclmYIyMEMjLxwBYE-FpI" />
 <meta name="google-site-verification" content="t7Kffp-RzJG07ZX_IgPLb21j4RZgZMIYfRN4Z152Kww" />
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="https://va.vercel-scripts.com/v1/script.js"></script>"""
+<script>/* Legal 26 Dec 2026: analytics only after Accept (gettool-consent). */window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};window.__gtLoadAnalytics=function(){if(window.__gtVaLoaded)return;window.__gtVaLoaded=1;var sc=document.createElement("script");sc.defer=true;sc.src="https://va.vercel-scripts.com/v1/script.js";document.head.appendChild(sc);};try{if(localStorage.getItem("gettool-consent")==="accepted")window.__gtLoadAnalytics();}catch(e){}</script>"""
 
 BOOT = """<script>
 /* Prerender bootstrap: raw HTML above is this route's own head + static
@@ -388,12 +388,16 @@ INFO_BODIES = {
 <h2>Local storage and cache</h2>
 <p>Your browser may store preferences such as language, favourite tools and recently used tools, and may cache currency reference rates for up to 6 hours. You can clear this data in your browser settings at any time.</p>
 <h2>Analytics and hosting logs</h2>
-<p>The site uses privacy-conscious visit counting to understand which pages are used. The hosting provider may process standard technical logs, such as IP address, browser type and requested page, for security and reliability. GetTool does not sell personal information.</p>
+<p>Analytics (Vercel Web Analytics) loads only after you tap Accept on the consent banner; Reject means it is never loaded and every tool still works. When accepted it records basic visit information only — page visited, referring site, browser and device type, approximate country and time — never your name, email, tool inputs or files. GetTool sets no advertising cookies and does not sell personal information. Your consent choice, theme, language, favourites and the currency-rate cache are stored only in your browser; change consent any time from “Cookie settings” in the footer. The hosting provider may process standard technical logs, such as IP address, browser type and requested page, for security and reliability.</p>
+<h2>Questions or complaints</h2>
+<p>Privacy questions or complaints: use the contact page. GetTool is a free tools website run from Pakistan with no office address or registered company yet, so the contact form is the way to reach us. The contact form asks only for name, email, topic and message, only to reply, and opens your own email app — nothing is uploaded.</p>
 <h2>External services</h2>
 <p>Currency rates are fetched from ExchangeRate-API. Opening an external link, such as a source or social page, takes you to that service under its own privacy policy.</p>
 <h2>Children and sensitive information</h2>
 <p>Do not enter passwords, identity numbers, bank details or one-time codes into tools or contact messages. If you believe personal information was sent by mistake, use the contact page and say what was sent without repeating it.</p>""",
 "terms": """<p>By using GetTool you agree to these terms. The tools are provided free of charge, as they are, for personal and ordinary business use.</p>
+<h2>No charges, so no refunds</h2>
+<p>GetTool is completely free: no price, no subscription, no checkout and no hidden charge, and we never ask for payment or card details. Because nothing is sold, there is nothing to refund or cancel. If a paid feature is ever added, its price, refund and cancellation terms will be shown before any payment and these terms updated first. Currency figures are daily reference rates, not guaranteed or official rates.</p>
 <h2>Estimates, not advice</h2>
 <p>Calculator, currency, tax, zakat, health, gaming and similar results are estimates based on the values and reference data available when you use them. They are not financial, tax, religious, legal, medical or professional advice. Confirm important figures with the relevant bank, employer, FBR, scholar, clinician or other qualified professional before acting.</p>
 <h2>Your files and responsibility</h2>
