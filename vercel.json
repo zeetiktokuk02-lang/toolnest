@@ -911,6 +911,10 @@
     {
       "source": "/guides/how-to-calculate-percentage",
       "destination": "/percentage-guide.html"
+    },
+    {
+      "source": "/guides/electricity-bill-pakistan",
+      "destination": "/electricity-guide.html"
     }
   ],
   "headers": [
