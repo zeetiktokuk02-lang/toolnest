@@ -915,6 +915,10 @@
     {
       "source": "/guides/electricity-bill-pakistan",
       "destination": "/electricity-guide.html"
+    },
+    {
+      "source": "/guides/how-to-calculate-cgpa",
+      "destination": "/cgpa-guide.html"
     }
   ],
   "headers": [
