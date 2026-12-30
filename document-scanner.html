@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Document Scanner — Scan ID Card & Papers to PDF Free | GetTool</title>
+<meta name="description" content="Free document scanner like CamScanner: scan ID card, CNIC, documents and notes with camera or photos. Multi-page, crop, rotate, enhance, filters, PDF and JPG download. Nothing is uploaded.">
+<link rel="canonical" href="https://gettool.online/document-scanner">
+<meta property="og:title" content="Document Scanner — Scan to PDF Free | GetTool"><meta property="og:description" content="Scan ID cards and documents, crop, enhance and download PDF or JPG. Free, private, in your browser."><meta property="og:url" content="https://gettool.online/document-scanner"><meta property="og:image" content="https://gettool.online/assets/og-image.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7f5;color:#12352a}
+header{background:#053f31;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}header a{color:#fff;text-decoration:none;font-weight:800;font-size:22px}header span{color:#fbbf24}
+main{max-width:980px;margin:auto;padding:18px}h1{font-size:30px;margin:8px 0}p{line-height:1.55}.card{background:#fff;border:1px solid #dbe7df;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px #0001}
+button,.btn{background:#0a6b4f;color:#fff;border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;display:inline-block;margin:4px}button.alt{background:#e7f0eb;color:#12352a}button.warn{background:#b42318}button:disabled{opacity:.45}
+input,select{padding:10px;border:1px solid #b9cdc2;border-radius:9px;margin:4px;background:#fff}label{font-weight:650;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.thumb{border:2px solid #dbe7df;border-radius:12px;padding:6px;text-align:center;background:#fff}.thumb.sel{border-color:#0a6b4f}.thumb img{width:100%;height:150px;object-fit:contain;background:#eee;border-radius:8px}
+canvas#view{width:100%;max-height:70vh;object-fit:contain;background:#222;border-radius:12px}input[type=range]{width:150px;vertical-align:middle}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.small{font-size:13px;color:#4a6358}
+</style></head><body>
+<header><a href="/">Get<span>Tool</span></a><a href="/image-to-pdf" style="font-size:15px">Image to PDF</a></header>
+<main><h1>Document Scanner — Scan ID Card &amp; Papers to PDF</h1>
+<p>Camera ya photo se CNIC, ID card, documents, notes aur receipts scan karo. Multi-page PDF banao, crop, rotate, enhance aur filters lagao — sab browser mein, <b>koi file upload nahi hoti</b>.</p>
+
+<div class="card"><h2>1. Scan / Add Pages</h2>
+<label class="btn">📷 Camera se Scan<input id="cam" type="file" accept="image/*" capture="environment" hidden></label>
+<label class="btn">🖼 Photos Chuno<input id="files" type="file" accept="image/*" multiple hidden></label>
+<button class="alt" id="clear">Sab Clear</button><span class="small" id="count">0 pages</span>
+<div class="grid" id="thumbs"></div></div>
+
+<div class="card"><h2>2. Edit Selected Page</h2><canvas id="view" width="800" height="1000"></canvas>
+<div class="row"><button class="alt" id="rotL">⟲ Rotate Left</button><button class="alt" id="rotR">⟳ Rotate Right</button><button class="alt" id="flip">⇋ Flip</button>
+<button class="alt" data-preset="full">Full Crop</button><button class="alt" data-preset="id">ID Card Crop</button><button class="alt" data-preset="a4">A4 Crop</button><button class="alt" id="auto">✨ Auto Enhance</button></div>
+<div class="row"><label>Filter <select id="filter"><option value="original">Original</option><option value="enhance">Enhance</option><option value="magic">Magic Color</option><option value="gray">Grayscale</option><option value="bw">Black &amp; White</option><option value="soft">Soft / Light</option></select></label>
+<label>Brightness <input type="range" id="bright" min="-60" max="60" value="0"></label>
+<label>Contrast <input type="range" id="contrast" min="-60" max="80" value="0"></label>
+<label>Sharpness <input type="range" id="sharp" min="0" max="100" value="0"></label></div>
+<div class="row"><label>Crop Left <input type="range" id="cl" min="0" max="45" value="0"></label><label>Right <input type="range" id="cr" min="0" max="45" value="0"></label>
+<label>Top <input type="range" id="ct" min="0" max="45" value="0"></label><label>Bottom <input type="range" id="cb" min="0" max="45" value="0"></label></div>
+<div class="row"><button class="alt" id="up">↑ Page Up</button><button class="alt" id="down">↓ Page Down</button><button class="alt" id="dup">Duplicate</button><button class="warn" id="del">Delete Page</button>
+<button class="alt" id="applyAll">Ye Settings Sab Pages Par</button></div></div>
+
+<div class="card"><h2>3. Download</h2>
+<div class="row"><label>Page Size <select id="size"><option value="a4">A4</option><option value="letter">Letter</option><option value="legal">Legal</option><option value="id">ID Card</option><option value="fit">Fit to Photo</option></select></label>
+<label>Orientation <select id="ori"><option value="auto">Auto</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Margin <select id="margin"><option value="0">None</option><option value="18">Small</option><option value="36" selected>Normal</option><option value="54">Large</option></select></label>
+<label>Quality <select id="quality"><option value="0.65">Small Size</option><option value="0.82" selected>Normal</option><option value="0.95">High Quality</option></select></label>
+<label>Resolution <select id="dpi"><option value="1200">Fast</option><option value="1700" selected>Normal</option><option value="2480">Print / 300 DPI</option></select></label></div>
+<div class="row"><label>File Name <input id="fname" value="gettool-scan"></label></div>
+<button id="pdf">⬇ PDF Download</button><button id="jpg">⬇ JPG (Selected Page)</button><button id="jpgs">⬇ JPG Sab Pages</button><button id="png">⬇ PNG (Selected)</button><button class="alt" id="share">Share</button>
+<p class="small" id="msg">Pehle camera ya photos se pages add karo.</p></div>
+
+<div class="card"><h2>Kaise use karein</h2><ol><li>Camera se ID card/document ki photo lo ya gallery se photos chuno.</li><li>Har page crop, rotate aur filter se saaf karo.</li><li>Page size aur quality chuno, PDF ya JPG download karo.</li></ol>
+<p>Related: <a href="/image-to-pdf">Image to PDF</a> · <a href="/pdf-merge">PDF Merge</a> · <a href="/image-compressor">Image Compressor</a> · <a href="/passport-photo-maker">Passport Photo Maker</a></p></div>
+</main>
+<script>
+let pages=[],sel=-1;const $=id=>document.getElementById(id);
+function defaults(){return{rot:0,flip:false,filter:'original',bright:0,contrast:0,sharp:0,cl:0,cr:0,ct:0,cb:0}}
+async function addFiles(list){for(const f of list){if(!f.type.startsWith('image/'))continue;const url=URL.createObjectURL(f);const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});pages.push({img,name:f.name,...defaults()});}if(sel<0&&pages.length)sel=0;render()}
+$('cam').onchange=e=>addFiles(e.target.files);$('files').onchange=e=>addFiles(e.target.files);
+function sync(){if(sel<0)return;const p=pages[sel];['filter','bright','contrast','sharp','cl','cr','ct','cb'].forEach(k=>$(k).value=p[k])}
+function draw(p,maxW){const r=p.rot%180!==0;const iw=p.img.naturalWidth,ih=p.img.naturalHeight;
+ const sx=iw*p.cl/100,sy=ih*p.ct/100,sw=iw*(1-(p.cl+p.cr)/100),sh=ih*(1-(p.ct+p.cb)/100);
+ let scale=Math.min(1,maxW/Math.max(r?sh:sw,r?sw:sh));const c=document.createElement('canvas');
+ c.width=Math.max(1,Math.round((r?sh:sw)*scale));c.height=Math.max(1,Math.round((r?sw:sh)*scale));
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+ let f=[];if(p.filter==='gray')f.push('grayscale(1)');if(p.filter==='bw')f.push('grayscale(1) contrast(1.6) brightness(1.08)');
+ if(p.filter==='enhance')f.push('contrast(1.18) saturate(1.15) brightness(1.03)');if(p.filter==='magic')f.push('contrast(1.28) saturate(1.45) brightness(1.06)');
+ if(p.filter==='soft')f.push('brightness(1.12) contrast(.92) saturate(.9)');
+ f.push(`brightness(${1+p.bright/100}) contrast(${1+p.contrast/100})`);x.filter=f.join(' ');
+ x.save();x.translate(c.width/2,c.height/2);x.rotate(p.rot*Math.PI/180);if(p.flip)x.scale(-1,1);
+ x.drawImage(p.img,sx,sy,sw,sh,-sw*scale/2,-sh*scale/2,sw*scale,sh*scale);x.restore();
+ if(p.filter==='bw'){const d=x.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){const v=d.data[i]>150?255:0;d.data[i]=d.data[i+1]=d.data[i+2]=v}x.putImageData(d,0,0)}
+ if(p.sharp>0){/* light unsharp via overlay */x.globalAlpha=p.sharp/300;x.filter='contrast(1.4)';x.drawImage(c,0,0);x.globalAlpha=1}
+ return c}
+function render(){$('count').textContent=pages.length+' pages';const t=$('thumbs');t.innerHTML='';
+ pages.forEach((p,i)=>{const d=document.createElement('div');d.className='thumb'+(i===sel?' sel':'');
+  const im=document.createElement('img');im.src=draw(p,300).toDataURL('image/jpeg',.7);d.append(im);
+  const s=document.createElement('div');s.textContent='Page '+(i+1);d.append(s);d.onclick=()=>{sel=i;sync();render()};t.append(d)});
+ const v=$('view');if(sel>=0&&pages[sel]){const c=draw(pages[sel],1000);v.width=c.width;v.height=c.height;v.getContext('2d').drawImage(c,0,0);$('msg').textContent='Page '+(sel+1)+' selected — edit karke download karo.'}
+ else{v.width=800;v.height=500;const x=v.getContext('2d');x.fillStyle='#eee';x.fillRect(0,0,800,500);x.fillStyle='#555';x.font='28px sans-serif';x.fillText('Scan add karo',300,250)}}
+['filter','bright','contrast','sharp','cl','cr','ct','cb'].forEach(k=>$(k).oninput=()=>{if(sel>=0){pages[sel][k]=k==='filter'?$(k).value:+$(k).value;render()}});
+$('rotL').onclick=()=>{if(sel>=0){pages[sel].rot=(pages[sel].rot+270)%360;render()}};
+$('rotR').onclick=()=>{if(sel>=0){pages[sel].rot=(pages[sel].rot+90)%360;render()}};
+$('flip').onclick=()=>{if(sel>=0){pages[sel].flip=!pages[sel].flip;render()}};
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{if(sel<0)return;const p=pages[sel];
+ if(b.dataset.preset==='full')Object.assign(p,{cl:0,cr:0,ct:0,cb:0});
+ if(b.dataset.preset==='id')Object.assign(p,{cl:4,cr:4,ct:18,cb:18});
+ if(b.dataset.preset==='a4')Object.assign(p,{cl:3,cr:3,ct:3,cb:3});sync();render()});
+$('auto').onclick=()=>{if(sel>=0){Object.assign(pages[sel],{filter:'enhance',bright:6,contrast:14,sharp:35});sync();render()}};
+$('up').onclick=()=>{if(sel>0){[pages[sel-1],pages[sel]]=[pages[sel],pages[sel-1]];sel--;render()}};
+$('down').onclick=()=>{if(sel<pages.length-1){[pages[sel+1],pages[sel]]=[pages[sel],pages[sel+1]];sel++;render()}};
+$('dup').onclick=()=>{if(sel>=0){pages.splice(sel+1,0,{...pages[sel]});sel++;render()}};
+$('del').onclick=()=>{if(sel>=0){pages.splice(sel,1);sel=Math.min(sel,pages.length-1);sync();render()}};
+$('clear').onclick=()=>{pages=[];sel=-1;render()};
+$('applyAll').onclick=()=>{if(sel<0)return;const s={...pages[sel]};pages.forEach(p=>Object.assign(p,{filter:s.filter,bright:s.bright,contrast:s.contrast,sharp:s.sharp,cl:s.cl,cr:s.cr,ct:s.ct,cb:s.cb}));render()};
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function pageCanvas(p){return draw(p,+$('dpi').value)}
+function canvasBlob(c,type,q){return new Promise(r=>c.toBlob(r,type,q))}
+$('jpg').onclick=async()=>{if(sel<0)return alert('Pehle page add karo');download(await canvasBlob(pageCanvas(pages[sel]),'image/jpeg',+$('quality').value),$('fname').value+'-page'+(sel+1)+'.jpg')};
+$('png').onclick=async()=>{if(sel<0)return alert('Pehle page add karo');download(await canvasBlob(pageCanvas(pages[sel]),'image/png'),$('fname').value+'-page'+(sel+1)+'.png')};
+$('jpgs').onclick=async()=>{for(let i=0;i<pages.length;i++){download(await canvasBlob(pageCanvas(pages[i]),'image/jpeg',+$('quality').value),$('fname').value+'-page'+(i+1)+'.jpg');await new Promise(r=>setTimeout(r,350))}};
+$('share').onclick=async()=>{if(sel<0)return;const b=await canvasBlob(pageCanvas(pages[sel]),'image/jpeg',.9);const f=new File([b],$('fname').value+'.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else alert('Share is browser mein available nahi, JPG download karo.')};
+const SIZES={a4:[595,842],letter:[612,792],legal:[612,1008],id:[243,153]};
+$('pdf').onclick=async()=>{if(!pages.length)return alert('Pehle page add karo');$('msg').textContent='PDF ban raha hai...';
+ const enc=new TextEncoder();let chunks=[],len=0,offsets=[];const push=b=>{if(typeof b==='string')b=enc.encode(b);chunks.push(b);len+=b.length};
+ const imgs=[];for(const p of pages){const c=pageCanvas(p);const b=await canvasBlob(c,'image/jpeg',+$('quality').value);
+  imgs.push({bytes:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height})}
+ push('%PDF-1.4\n');const total=3+imgs.length*3;offsets=new Array(total+1);
+ const obj=(n,body)=>{offsets[n]=len;push(n+' 0 obj\n');push(body);push('\nendobj\n')};
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ let kids=imgs.map((_,i)=>(4+i*3)+' 0 R').join(' ');obj(2,'<< /Type /Pages /Kids ['+kids+'] /Count '+imgs.length+' >>');
+ obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+ imgs.forEach((im,i)=>{let pw,ph;if($('size').value==='fit'){pw=595;ph=Math.round(595*im.h/im.w)}
+  else{[pw,ph]=SIZES[$('size').value];const land=$('ori').value==='landscape'||($('ori').value==='auto'&&im.w>im.h);if(land&&pw<ph)[pw,ph]=[ph,pw];if(!land&&pw>ph)[pw,ph]=[ph,pw]}
+  const m=+$('margin').value,sc=Math.min((pw-2*m)/im.w,(ph-2*m)/im.h),dw=im.w*sc,dh=im.h*sc,dx=(pw-dw)/2,dy=(ph-dh)/2;
+  const pageN=4+i*3,imgN=5+i*3,contN=6+i*3;
+  obj(pageN,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im${i} ${imgN} 0 R >> >> /Contents ${contN} 0 R >>`);
+  offsets[imgN]=len;push(imgN+` 0 obj\n<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`);push(im.bytes);push('\nendstream\nendobj\n');
+  const content=`q ${dw.toFixed(2)} 0 0 ${dh.toFixed(2)} ${dx.toFixed(2)} ${dy.toFixed(2)} cm /Im${i} Do Q`;
+  obj(contN,`<< /Length ${content.length} >>\nstream\n${content}\nendstream`)});
+ const xref=len;push('xref\n0 '+(total+1)+'\n0000000000 65535 f \n');
+ for(let i=1;i<=total;i++)push(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+ push('trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+ download(new Blob(chunks,{type:'application/pdf'}),$('fname').value+'.pdf');$('msg').textContent=pages.length+' pages ki PDF download ho gayi.'};
+render();
+</script></body></html>

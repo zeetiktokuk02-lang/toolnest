@@ -919,6 +919,18 @@
     {
       "source": "/guides/how-to-calculate-cgpa",
       "destination": "/cgpa-guide.html"
+    },
+    {
+      "source": "/document-scanner",
+      "destination": "/prerendered/document-scanner.html"
+    },
+    {
+      "source": "/scan-to-pdf",
+      "destination": "/prerendered/document-scanner.html"
+    },
+    {
+      "source": "/id-card-scanner",
+      "destination": "/prerendered/document-scanner.html"
     }
   ],
   "headers": [
