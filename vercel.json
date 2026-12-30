@@ -921,6 +921,10 @@
       "destination": "/cgpa-guide.html"
     },
     {
+      "source": "/guides/how-to-calculate-age",
+      "destination": "/age-guide.html"
+    },
+    {
       "source": "/document-scanner",
       "destination": "/prerendered/document-scanner.html"
     },
