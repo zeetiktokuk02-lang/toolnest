@@ -925,6 +925,10 @@
       "destination": "/age-guide.html"
     },
     {
+      "source": "/guides/passport-size-photo-pakistan",
+      "destination": "/passport-photo-guide.html"
+    },
+    {
       "source": "/document-scanner",
       "destination": "/prerendered/document-scanner.html"
     },
