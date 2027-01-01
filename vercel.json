@@ -929,6 +929,10 @@
       "destination": "/passport-photo-guide.html"
     },
     {
+      "source": "/guides/how-to-make-qr-code",
+      "destination": "/qr-code-guide.html"
+    },
+    {
       "source": "/document-scanner",
       "destination": "/prerendered/document-scanner.html"
     },
