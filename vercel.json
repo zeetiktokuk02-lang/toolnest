@@ -943,6 +943,10 @@
     {
       "source": "/id-card-scanner",
       "destination": "/prerendered/document-scanner.html"
+    },
+    {
+      "source": "/guides/how-to-calculate-attendance",
+      "destination": "/attendance-guide.html"
     }
   ],
   "headers": [
